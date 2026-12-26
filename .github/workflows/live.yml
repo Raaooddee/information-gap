@@ -1,0 +1,62 @@
+name: live forecasts
+# Tuesday and Friday mornings: two light downloads a week, the most the data source allows.
+on:
+  schedule:
+    - cron: "17 7 * * 2,5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  forecast:
+    # Off until the repository variable LIVE is set to "true".
+    if: vars.LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache@v4 # finished seasons are downloaded once, then reused
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: uv sync --locked
+      - run: uv run python -m gap.download --live
+      - run: uv run python -m gap.live
+      - name: Timestamp new forecasts independently
+        run: |
+          for f in forecasts/*.json; do
+            [ -e "$f" ] && [ ! -e "$f.ots" ] && uvx --from opentimestamps-client ots stamp "$f"
+          done || true
+      - name: Save forecasts and scores
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecasts results/live.json
+          git diff --cached --quiet || git commit -m "Forecasts and scores, $(date -u +%F)"
+          git push
+  publish:
+    # Off until the repository variable PUBLISH is set to "true".
+    needs: forecast
+    if: vars.PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run python -m gap.site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

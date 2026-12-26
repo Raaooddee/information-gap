@@ -43,3 +43,9 @@ Newest last. Entries are added, not rewritten.
   used the 2019/20 to 2024/25 seasons for a choice; the 2025/26 final test is still unopened.
 - One season, 2019/20, had the model level with the market. That was treated as a possible leak and
   checked (see `gap/chapters.py`, "delay" test).
+
+## 2026-12-26: Live record rules
+- The first saved forecast for a match counts. Forecasts saved after kickoff are void, missed matches are listed.
+- The market comparison appears only after 20 scored matches, and only as an average, because the source does
+  not allow republishing its odds.
+- The scheduled job stays off until the repository variables LIVE and PUBLISH are set to "true".

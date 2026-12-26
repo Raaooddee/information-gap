@@ -24,3 +24,6 @@ line-length = 100
 
 [tool.ruff.lint]
 ignore = ["SIM905"] # a split string reads better than 34 quoted column names
+
+[tool.ruff.lint.per-file-ignores]
+"gap/site.py" = ["E501"] # sentences and HTML read better unbroken
