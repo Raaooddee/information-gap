@@ -49,3 +49,8 @@ Newest last. Entries are added, not rewritten.
 - The market comparison appears only after 20 scored matches, and only as an average, because the source does
   not allow republishing its odds.
 - The scheduled job stays off until the repository variables LIVE and PUBLISH are set to "true".
+
+## 2026-12-26: Data fix made before the final test ran
+- The first attempt stopped before scoring because one 2025/26 Championship match had an impossible
+  Pinnacle price. It was blanked. The test uses neither Pinnacle odds nor Championship odds, and no
+  2025/26 score had been computed at that point.
