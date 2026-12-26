@@ -1,10 +1,13 @@
 """Proof that features use only what was known before the match day."""
 
+import numpy as np
 import pytest
 from pandas.testing import assert_frame_equal
 
 from gap import DB
 from gap.build import build
+from gap.final import ELO, FEATURES, SHOTS
+from gap.signals import feature_table, load_matches, logistic, premier_rows, season_forward
 
 CUTOFFS = ["2019-10-03", "2020-03-12", "2020-08-08", "2021-01-09", "2022-02-06"]
 REWRITE_FUTURE = """
@@ -68,9 +71,15 @@ def test_a_planted_leak_is_caught(con):
 
 def test_no_market_or_result_columns_in_features(con):
     columns = set(con.sql("SELECT * FROM features").columns)
-    outcome = set(con.sql("SELECT * FROM matches").columns) - {"match_id", "start_year", "match_date"}
+    outcome = set(con.sql("SELECT * FROM matches").columns) - {
+        "match_id",
+        "start_year",
+        "match_date",
+    }
     assert not columns & outcome
-    assert not [c for c in columns if any(w in c for w in ("early", "close", "b365", "pin", "odds"))]
+    assert not [
+        c for c in columns if any(w in c for w in ("early", "close", "b365", "pin", "odds"))
+    ]
 
 
 @pytest.mark.skipif(not DB.exists(), reason="real data is not in the repository")
@@ -78,3 +87,26 @@ def test_no_market_or_result_columns_in_features(con):
 def test_real_data_has_no_leak(cutoff):
     with build(db=":memory:") as con:
         assert_future_is_invisible(con, cutoff)
+
+
+@pytest.mark.parametrize("cutoff", CUTOFFS[1:3])
+def test_model_ratings_ignore_the_future(con, cutoff):
+    """The Elo and goals models refit through time, so they get the same test as the SQL."""
+
+    def ratings():
+        matches = load_matches(con)
+        table = feature_table(con, matches, premier_rows(matches, 2019, 2021), {}, SHOTS, ELO, 1)
+        return table[table["match_date"] <= cutoff].drop(columns="result").reset_index(drop=True)
+
+    before = ratings()
+    assert (before["match_date"] == cutoff).any()
+    con.execute(REWRITE_FUTURE, [cutoff])
+    assert_frame_equal(before, ratings())
+
+
+def test_second_stage_never_trains_on_its_own_season(con):
+    matches = load_matches(con)
+    table = feature_table(con, matches, premier_rows(matches, 2019, 2021), {}, SHOTS, ELO, 7)
+    before = season_forward(table, FEATURES, logistic, [2020])
+    table.loc[table["start_year"] >= 2020, "result"] = "D"
+    assert np.array_equal(before, season_forward(table, FEATURES, logistic, [2020]), equal_nan=True)

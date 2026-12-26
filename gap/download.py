@@ -1,8 +1,12 @@
-"""Download finished seasons from football-data.co.uk into data/raw/.
+"""Download results from football-data.co.uk into data/raw/.
 
 The site allows personal and academic use with at most two light automated downloads a week,
-so this script keeps a log and refuses a third session. Files already on disk are never
-fetched again or changed.
+so this script keeps a log and refuses a third session. Finished seasons are fetched once and
+never changed. The live season is fetched again each time, because it grows.
+
+Usage: uv run python -m gap.download             seasons through 2024/25
+       uv run python -m gap.download --final     adds the 2025/26 final test season
+       uv run python -m gap.download --live      recent seasons plus the one in progress
 """
 
 import hashlib
@@ -12,7 +16,8 @@ import time
 import urllib.request
 from datetime import UTC, datetime, timedelta
 
-from gap import DIVISIONS, FIRST_SEASON, RAW, ROOT, SEALED_FROM
+from gap import DIVISIONS, FIRST_SEASON, LIVE_SEASON, RAW, ROOT, TEST_SEASON
+from gap.final import GOALS_YEARS
 
 URL = "https://www.football-data.co.uk/mmz4281/{code}/{division}.csv"
 MAX_SESSIONS_PER_WEEK = 2
@@ -30,39 +35,49 @@ def recent_sessions(log, now):
     return sum(now - t < timedelta(days=7) for t in times)
 
 
-def main():
+def wanted_seasons(mode):
+    if mode == "--live":
+        return range(LIVE_SEASON - GOALS_YEARS, LIVE_SEASON + 1)
+    return range(FIRST_SEASON, TEST_SEASON + (mode == "--final"))
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "academic-research"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        body = response.read()
+    if b"HomeTeam" not in body[:2000]:
+        sys.exit(f"{url} did not return a results file. Nothing was saved for it.")
+    return body
+
+
+def check_manifest(files):
+    """Record each finished season's hash once, then warn if a later download differs."""
+    known = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    changed = [name for name, h in hashes.items() if known.get(name, h) != h]
+    if changed:
+        print("WARNING: these files differ from the ones behind the published results:", changed)
+    MANIFEST.write_text(json.dumps({**hashes, **known}, indent=1, sort_keys=True) + "\n")
+
+
+def main(mode=None):
     RAW.mkdir(parents=True, exist_ok=True)
-    wanted = [(y, d) for y in range(FIRST_SEASON, SEALED_FROM) for d in DIVISIONS]
-    missing = [(y, d) for y, d in wanted if not (RAW / f"{d}_{y}.csv").exists()]
-    if missing:
+    wanted = [(y, d, RAW / f"{d}_{y}.csv") for y in wanted_seasons(mode) for d in DIVISIONS]
+    needed = [w for w in wanted if w[0] == LIVE_SEASON or not w[2].exists()]
+    if needed:
         log = RAW / "sessions.log"
         now = datetime.now(UTC)
         if recent_sessions(log, now) >= MAX_SESSIONS_PER_WEEK:
             sys.exit("Two download sessions already ran in the last 7 days. Try again later.")
         with log.open("a") as f:
             f.write(now.isoformat() + "\n")
-        for year, division in missing:
-            url = URL.format(code=season_code(year), division=division)
-            request = urllib.request.Request(url, headers={"User-Agent": "academic-research"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                body = response.read()
-            if b"HomeTeam" not in body[:2000]:
-                sys.exit(f"{url} did not return a results file. Nothing was saved for it.")
-            (RAW / f"{division}_{year}.csv").write_bytes(body)
+        for year, division, path in needed:
+            path.write_bytes(fetch(URL.format(code=season_code(year), division=division)))
             print(f"saved {division} {year}/{(year + 1) % 100:02d}")
             time.sleep(1)
-
-    hashes = {
-        f"{d}_{y}.csv": hashlib.sha256((RAW / f"{d}_{y}.csv").read_bytes()).hexdigest()
-        for y, d in wanted
-    }
-    if not MANIFEST.exists():
-        MANIFEST.write_text(json.dumps(hashes, indent=1) + "\n")
-    changed = [n for n, h in json.loads(MANIFEST.read_text()).items() if hashes.get(n) != h]
-    if changed:
-        print("WARNING: these files differ from the ones behind the published results:", changed)
+    check_manifest([path for year, _, path in wanted if year != LIVE_SEASON])
     print(f"{len(wanted)} files ready in {RAW}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

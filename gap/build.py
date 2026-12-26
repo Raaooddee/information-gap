@@ -9,7 +9,7 @@ import sys
 import duckdb
 import pandas as pd
 
-from gap import DB, RAW, ROOT, SEALED_FROM
+from gap import DB, LIVE_SEASON, RAW, ROOT, TEST_SEASON
 
 SQL = ROOT / "sql"
 COLUMNS = (
@@ -19,12 +19,12 @@ COLUMNS = (
 ).split()
 
 
-def read_raw(raw_dir):
-    """Read every season as text. Some old files have stray trailing commas or odd encodings."""
+def read_raw(raw_dir, last):
+    """Read seasons up to `last` as text. Some old files have stray trailing commas or odd encodings."""
     rows = []
     for path in sorted(raw_dir.glob("E?_*.csv")):
         division, start_year = path.stem.split("_")
-        if int(start_year) >= SEALED_FROM:
+        if int(start_year) > last:
             continue
         data = path.read_bytes()
         try:
@@ -41,13 +41,19 @@ def read_raw(raw_dir):
     return pd.DataFrame(rows, columns=names).astype(dict.fromkeys(["division", *COLUMNS], "string"))
 
 
-def build(raw_dir=RAW, db=DB):
+def build(raw_dir=RAW, db=DB, last=TEST_SEASON - 1):
+    """By default the final test season and the live season stay out of the database."""
     con = duckdb.connect(str(db))
     con.execute("SET threads = 2")
-    raw = read_raw(raw_dir)
+    raw = read_raw(raw_dir, last)
     con.register("raw_df", raw)
     con.execute("CREATE OR REPLACE TABLE raw_matches AS SELECT * FROM raw_df")
     con.unregister("raw_df")
+    issues = pd.read_csv(SQL / "known_issues.csv", dtype="string")
+    con.register("issues_df", issues)
+    con.execute("CREATE OR REPLACE TABLE known_issues AS SELECT * FROM issues_df")
+    con.unregister("issues_df")
+    con.execute(f"CREATE OR REPLACE TABLE live_season AS SELECT {LIVE_SEASON} AS start_year")
     con.execute((SQL / "clean.sql").read_text())
     con.execute((SQL / "features.sql").read_text())
     return con

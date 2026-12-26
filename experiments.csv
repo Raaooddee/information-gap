@@ -1,0 +1,70 @@
+family,settings,matches,log_loss,brier,rps,accuracy
+baseline,previous five seasons' rates,4180,1.06201,0.64126,0.22732,0.46196
+market (early odds),margin=proportional,4180,0.95716,0.56735,0.19227,0.54641
+market (early odds),margin=power,4180,0.95643,0.56692,0.19211,0.54641
+market (early odds),margin=shin,4180,0.95666,0.56703,0.19214,0.54641
+elo,k=10 home_edge=50 newcomer=1300,4180,0.97189,0.57727,0.19648,0.54043
+elo,k=10 home_edge=50 newcomer=1400,4180,0.97114,0.57669,0.19625,0.54498
+elo,k=10 home_edge=80 newcomer=1300,4180,0.97194,0.57731,0.1965,0.54091
+elo,k=10 home_edge=80 newcomer=1400,4180,0.97123,0.57676,0.19628,0.54426
+elo,k=15 home_edge=50 newcomer=1300,4180,0.97105,0.57668,0.19624,0.54306
+elo,k=15 home_edge=50 newcomer=1400,4180,0.97056,0.5763,0.19609,0.54378
+elo,k=15 home_edge=80 newcomer=1300,4180,0.97103,0.57668,0.19624,0.54378
+elo,k=15 home_edge=80 newcomer=1400,4180,0.97055,0.57631,0.19609,0.5433
+elo,k=20 home_edge=50 newcomer=1300,4180,0.97152,0.57697,0.1964,0.54187
+elo,k=20 home_edge=50 newcomer=1400,4180,0.97119,0.57671,0.1963,0.54354
+elo,k=20 home_edge=80 newcomer=1300,4180,0.97142,0.57692,0.19638,0.54234
+elo,k=20 home_edge=80 newcomer=1400,4180,0.9711,0.57666,0.19628,0.54282
+elo,k=30 home_edge=50 newcomer=1300,4180,0.9739,0.57851,0.19715,0.539
+elo,k=30 home_edge=50 newcomer=1400,4180,0.97374,0.57838,0.1971,0.53852
+elo,k=30 home_edge=80 newcomer=1300,4180,0.97368,0.57838,0.19709,0.53947
+elo,k=30 home_edge=80 newcomer=1400,4180,0.97352,0.57825,0.19704,0.53923
+poisson,"{'half_life': 180, 'shots_weight': 0.0, 'ridge': 3}",4180,0.96961,0.57575,0.19595,0.53971
+poisson,"{'half_life': 180, 'shots_weight': 0.3, 'ridge': 3}",4180,0.96888,0.57494,0.19547,0.5433
+poisson,"{'half_life': 180, 'shots_weight': 0.6, 'ridge': 3}",4180,0.97166,0.57659,0.19614,0.54115
+poisson,"{'half_life': 180, 'shots_weight': 0.9, 'ridge': 3}",4180,0.97792,0.58082,0.19803,0.53732
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 3}",4180,0.9664,0.57358,0.19495,0.54402
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 3}",4180,0.96761,0.57411,0.1951,0.54306
+poisson,"{'half_life': 365, 'shots_weight': 0.6, 'ridge': 3}",4180,0.97168,0.57666,0.19619,0.54211
+poisson,"{'half_life': 365, 'shots_weight': 0.9, 'ridge': 3}",4180,0.97856,0.58131,0.19829,0.53852
+poisson,"{'half_life': 540, 'shots_weight': 0.0, 'ridge': 3}",4180,0.96683,0.57391,0.19508,0.5445
+poisson,"{'half_life': 540, 'shots_weight': 0.3, 'ridge': 3}",4180,0.9684,0.5747,0.19536,0.54522
+poisson,"{'half_life': 540, 'shots_weight': 0.6, 'ridge': 3}",4180,0.97264,0.57738,0.19653,0.54402
+poisson,"{'half_life': 540, 'shots_weight': 0.9, 'ridge': 3}",4180,0.97954,0.58203,0.19863,0.54019
+poisson,"{'half_life': 730, 'shots_weight': 0.0, 'ridge': 3}",4180,0.9676,0.57446,0.19532,0.5433
+poisson,"{'half_life': 730, 'shots_weight': 0.3, 'ridge': 3}",4180,0.96922,0.5753,0.19563,0.54761
+poisson,"{'half_life': 730, 'shots_weight': 0.6, 'ridge': 3}",4180,0.97346,0.57799,0.19681,0.54187
+poisson,"{'half_life': 730, 'shots_weight': 0.9, 'ridge': 3}",4180,0.9803,0.5826,0.1989,0.54043
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 0.3}",4180,0.96562,0.57315,0.19477,0.54115
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 0.6}",4180,0.96565,0.57316,0.19477,0.54163
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 1}",4180,0.96572,0.57319,0.19478,0.54163
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 8}",4180,0.96917,0.57532,0.19573,0.54426
+poisson,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 16}",4180,0.97407,0.57851,0.1972,0.5433
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 0.3}",4180,0.96615,0.57324,0.19471,0.54234
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 0.6}",4180,0.96627,0.57331,0.19474,0.54234
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 1}",4180,0.96646,0.57342,0.19479,0.5433
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 8}",4180,0.97104,0.5763,0.1961,0.5445
+poisson,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 16}",4180,0.97643,0.57987,0.19775,0.54474
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 0.3, 'rho': -0.1}",4180,0.96516,0.573,0.19474,0.54091
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 0.3, 'rho': -0.05}",4180,0.96504,0.57289,0.19472,0.54091
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.0, 'ridge': 0.3, 'rho': 0.05}",4180,0.96693,0.57378,0.19487,0.54115
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 0.3, 'rho': -0.1}",4180,0.96538,0.57311,0.19469,0.54282
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 0.3, 'rho': -0.05}",4180,0.96542,0.57298,0.19467,0.54234
+dixon-coles,"{'half_life': 365, 'shots_weight': 0.3, 'ridge': 0.3, 'rho': 0.05}",4180,0.96761,0.57387,0.19482,0.54234
+"logistic, all features",alpha=1000,4180,0.96646,0.57393,0.19478,0.54282
+"logistic, all features",alpha=100,4180,0.96428,0.57233,0.19409,0.54378
+"logistic, all features",alpha=10,4180,0.96488,0.57269,0.19424,0.54354
+"logistic, all features",alpha=1,4180,0.96524,0.57292,0.19431,0.54378
+"gradient boosting, all features",depth=2 leaf=100,4180,0.97051,0.57562,0.19559,0.54211
+"gradient boosting, all features",depth=3 leaf=200,4180,0.97252,0.57658,0.1959,0.53708
+"logistic, one group removed",without results,4180,0.96448,0.57249,0.19411,0.54354
+"logistic, one group removed",without goals,4180,0.9642,0.5723,0.19408,0.54498
+"logistic, one group removed",without shots,4180,0.96441,0.57248,0.19413,0.54522
+"logistic, one group removed",without form,4180,0.96598,0.57324,0.19462,0.54139
+"logistic, one group removed",without rest,4180,0.96404,0.57217,0.19402,0.5433
+"logistic, one group removed",without season stage,4180,0.96516,0.57302,0.19431,0.5433
+"logistic, ratings only",alpha=100,4180,0.96644,0.57362,0.19473,0.54402
+goals model used in blends,rho=-0.05,4180,0.96504,0.57289,0.19472,0.54091
+blend: goals model + logistic,logistic weight=0.25,4180,0.96325,0.57177,0.19419,0.54306
+blend: goals model + logistic,logistic weight=0.5,4180,0.96254,0.57132,0.19392,0.54426
+blend: goals model + logistic,logistic weight=0.75,4180,0.96289,0.57151,0.19388,0.54498

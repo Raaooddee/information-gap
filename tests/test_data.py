@@ -32,7 +32,11 @@ def test_hand_worked_features(con):
 
 def test_promoted_flag(con):
     promoted = "SELECT team FROM promoted WHERE start_year = {} AND {} ORDER BY 1"
-    assert con.sql(promoted.format(2020, "is_promoted")).fetchall() == [("C00",), ("C01",), ("C02",)]
+    assert con.sql(promoted.format(2020, "is_promoted")).fetchall() == [
+        ("C00",),
+        ("C01",),
+        ("C02",),
+    ]
     assert len(con.sql(promoted.format(2019, "is_promoted IS NULL")).fetchall()) == 20
 
 
@@ -63,7 +67,8 @@ def test_check_catches_damage(raw, check):
 
 
 def test_sealed_seasons_are_never_loaded(raw):
-    (raw / "E0_2025.csv").write_bytes((raw / "E0_2021.csv").read_bytes())
+    for year in (2025, 2026):
+        (raw / f"E0_{year}.csv").write_bytes((raw / "E0_2021.csv").read_bytes())
     with build(raw, ":memory:") as con:
         assert con.sql("SELECT max(start_year) FROM matches").fetchall() == [(2021,)]
 

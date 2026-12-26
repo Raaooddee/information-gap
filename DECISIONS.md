@@ -17,3 +17,29 @@ Newest last. Entries are added, not rewritten.
 - The Championship is loaded as well, so promoted teams arrive with a history.
 - Features use only earlier match days. Matches on the same day never inform each other.
 - The features in `sql/features.sql` are candidates. Which ones the model uses is decided later.
+
+## 2026-12-26: Choices made while tuning (seasons through 2018/19 only)
+- **Margin removal:** the power method. It had the lowest log loss of three methods on both sets of
+  older odds, though the differences are small.
+- **Rule for the final model, written before computing any intervals:** start from the goals model.
+  Ship something more complex only if its log loss is lower and the 95% interval of the paired
+  difference, resampled by week, excludes zero.
+- **Final model chosen by that rule:** a 50/50 geometric blend of (a) the goals model with the
+  Dixon-Coles adjustment and (b) a regularized logistic regression on all feature groups. On the
+  tuning seasons it beats the goals model by 0.0025 [0.0007, 0.0044]. The logistic model alone does
+  not (0.0008 [-0.0029, +0.0044]). The blend was picked on the same seasons as that interval, so it
+  is somewhat flattering; 2019/20 onwards is the fair check. Settings are in `gap/final.py`.
+- **Not tried:** a full Bayesian state-space model. The ridge penalty already does the job of a
+  normal prior, and no single idea moved log loss by more than a few thousandths.
+
+## 2026-12-26: Fixed before looking at 2019/20 to 2024/25
+- Breakdowns: favourite strength, season stage, promoted club involved, big match (both clubs in last
+  season's top six), and closed-door matches. All are known before kickoff. Grouping by the result
+  itself (for example "matches that were drawn") is avoided because it rewards bad forecasts.
+
+## 2026-12-26: Final model changed to the plain goals model
+- On 2019/20 to 2024/25 the blend was only 0.0007 better than the goals model, interval
+  [-0.0027, +0.0015]. The gain seen while tuning did not repeat, so the simpler model ships. This
+  used the 2019/20 to 2024/25 seasons for a choice; the 2025/26 final test is still unopened.
+- One season, 2019/20, had the model level with the market. That was treated as a possible leak and
+  checked (see `gap/chapters.py`, "delay" test).

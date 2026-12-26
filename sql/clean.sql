@@ -42,6 +42,12 @@ SELECT
     try_cast(PSCA AS DOUBLE) AS pin_close_a
 FROM raw_matches;
 
+-- Values we know are wrong in the source become missing. Any new impossible value fails a check.
+UPDATE matches SET b365_h = NULL, b365_d = NULL, b365_a = NULL
+WHERE match_id IN (SELECT match_id FROM known_issues WHERE what = 'b365');
+UPDATE matches SET home_shots = NULL, away_shots = NULL, home_sot = NULL, away_sot = NULL
+WHERE match_id IN (SELECT match_id FROM known_issues WHERE what = 'stats');
+
 -- Every set of odds in one long table, so each check and margin method is written once.
 CREATE OR REPLACE VIEW odds AS
 SELECT match_id, division, start_year, 'early' AS source, early_h AS h, early_d AS d, early_a AS a FROM matches
