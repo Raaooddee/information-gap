@@ -56,3 +56,12 @@ def test_readme_numbers_match_the_saved_results():
             assert f"{scores[metric][0]:.4f}" in readme
     experiments = len((ROOT / "experiments.csv").read_text().splitlines()) - 1
     assert f"all {experiments} tuning experiments" in readme
+
+
+def test_readme_final_test_numbers():
+    readme = (ROOT / "README.md").read_text()
+    final = json.loads((ROOT / "results" / "final_test.json").read_text())
+    ci = final["share_recovered"]["model"]
+    assert f"{site.pct(ci[0])} ({site.between(ci)})" in readme
+    for name in ["average rates", "results only", "model", "closing odds"]:
+        assert f"{final['scores'][name]['log_loss'][0]:.4f}" in readme

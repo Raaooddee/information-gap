@@ -21,6 +21,8 @@ from gap.final import GOALS_YEARS
 
 URL = "https://www.football-data.co.uk/mmz4281/{code}/{division}.csv"
 MAX_SESSIONS_PER_WEEK = 2
+SESSIONS = ROOT / "data" / "sessions.log"  # committed, so every machine shares one count
+LIMIT_REACHED = 75  # exit code that tells the scheduled job to skip, not fail
 MANIFEST = ROOT / "data" / "manifest.json"  # file hashes only, safe to commit
 
 
@@ -65,11 +67,11 @@ def main(mode=None):
     wanted = [(y, d, RAW / f"{d}_{y}.csv") for y in wanted_seasons(mode) for d in DIVISIONS]
     needed = [w for w in wanted if w[0] == LIVE_SEASON or not w[2].exists()]
     if needed:
-        log = RAW / "sessions.log"
         now = datetime.now(UTC)
-        if recent_sessions(log, now) >= MAX_SESSIONS_PER_WEEK:
-            sys.exit("Two download sessions already ran in the last 7 days. Try again later.")
-        with log.open("a") as f:
+        if recent_sessions(SESSIONS, now) >= MAX_SESSIONS_PER_WEEK:
+            print("Two download sessions already ran in the last 7 days. Try again later.")
+            sys.exit(LIMIT_REACHED)
+        with SESSIONS.open("a") as f:
             f.write(now.isoformat() + "\n")
         for year, division, path in needed:
             path.write_bytes(fetch(URL.format(code=season_code(year), division=division)))

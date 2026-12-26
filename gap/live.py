@@ -1,6 +1,7 @@
 """Publish forecasts before kickoff, then score them. Saved forecasts are never edited.
 
-Usage: uv run python -m gap.live
+Usage: uv run python -m gap.live            matches in the next five days
+       uv run python -m gap.live --days 10  look further ahead, for example before a long pause
 """
 
 import json
@@ -84,9 +85,9 @@ def already_forecast():
     return seen
 
 
-def make_forecasts(matches, fixtures, now, seen):
+def make_forecasts(matches, fixtures, now, seen, horizon=HORIZON):
     """Forecast matches kicking off soon that do not have a forecast yet."""
-    soon = fixtures[(fixtures["kickoff"] > now + MARGIN) & (fixtures["kickoff"] <= now + HORIZON)]
+    soon = fixtures[(fixtures["kickoff"] > now + MARGIN) & (fixtures["kickoff"] <= now + horizon)]
     soon = soon[[(h, a) not in seen for h, a in zip(soon["home"], soon["away"], strict=True)]]
     played = matches[["home", "away", "start_year", "division"]]
     done = played[(played["start_year"] == LIVE_SEASON) & (played["division"] == "E0")]
@@ -164,7 +165,7 @@ def score(matches, fixtures, seen, now):
     return out
 
 
-def main():
+def main(horizon=HORIZON):
     if not (RESULTS / "final_test.json").exists():
         sys.exit("The final test has not been run, so the live season stays sealed.")
     now = datetime.now(UTC)
@@ -172,7 +173,7 @@ def main():
         fixtures = parse_fixtures(json.load(response))
     matches = load_matches(build(db=":memory:", last=LIVE_SEASON))
     status = score(matches, fixtures, already_forecast(), now)
-    new = make_forecasts(matches, fixtures, now, already_forecast())
+    new = make_forecasts(matches, fixtures, now, already_forecast(), horizon)
     if new:
         FORECASTS.mkdir(exist_ok=True)
         path = FORECASTS / f"{now:%Y-%m-%dT%H%MZ}.json"
@@ -186,4 +187,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(timedelta(days=int(sys.argv[2])) if "--days" in sys.argv else HORIZON)

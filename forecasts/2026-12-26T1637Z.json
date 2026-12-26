@@ -1,0 +1,232 @@
+{
+ "made_at": "2026-12-26T16:37:04+00:00",
+ "model": "goals-1",
+ "results_through": "2026-12-21",
+ "forecasts": [
+  {
+   "home": "Hull",
+   "away": "Liverpool",
+   "kickoff": "2026-12-26T17:30:00+00:00",
+   "p_home": 0.1772,
+   "p_draw": 0.233,
+   "p_away": 0.5898,
+   "reason": "Hull's attack ranks 19 of 20 and defense 18. Liverpool's attack ranks 3 and defense 5. With home advantage, that favors Liverpool by 0.9 goals on average."
+  },
+  {
+   "home": "Newcastle",
+   "away": "Man City",
+   "kickoff": "2026-12-26T20:00:00+00:00",
+   "p_home": 0.294,
+   "p_draw": 0.2442,
+   "p_away": 0.4618,
+   "reason": "Newcastle's attack ranks 6 of 20 and defense 9. Man City's attack ranks 1 and defense 2. With home advantage, that favors Man City by 0.4 goals on average."
+  },
+  {
+   "home": "Coventry",
+   "away": "Chelsea",
+   "kickoff": "2026-12-27T14:00:00+00:00",
+   "p_home": 0.2665,
+   "p_draw": 0.2306,
+   "p_away": 0.5029,
+   "reason": "Coventry's attack ranks 16 of 20 and defense 19. Chelsea's attack ranks 4 and defense 15. With home advantage, that favors Chelsea by 0.6 goals on average."
+  },
+  {
+   "home": "Man United",
+   "away": "Nott'm Forest",
+   "kickoff": "2026-12-27T16:30:00+00:00",
+   "p_home": 0.4428,
+   "p_draw": 0.2578,
+   "p_away": 0.2994,
+   "reason": "Man United's attack ranks 9 of 20 and defense 16. Nott'm Forest's attack ranks 13 and defense 8. With home advantage, that favors Man United by 0.3 goals on average."
+  },
+  {
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "kickoff": "2026-12-27T19:00:00+00:00",
+   "p_home": 0.1508,
+   "p_draw": 0.2242,
+   "p_away": 0.625,
+   "reason": "Crystal Palace's attack ranks 14 of 20 and defense 17. Arsenal's attack ranks 2 and defense 1. With home advantage, that favors Arsenal by 1.1 goals on average."
+  },
+  {
+   "home": "Hull",
+   "away": "Leeds",
+   "kickoff": "2026-12-29T19:30:00+00:00",
+   "p_home": 0.2408,
+   "p_draw": 0.2848,
+   "p_away": 0.4744,
+   "reason": "Hull's attack ranks 19 of 20 and defense 18. Leeds's attack ranks 12 and defense 4. With home advantage, that favors Leeds by 0.5 goals on average."
+  },
+  {
+   "home": "Tottenham",
+   "away": "Brighton",
+   "kickoff": "2026-12-29T19:30:00+00:00",
+   "p_home": 0.3136,
+   "p_draw": 0.2674,
+   "p_away": 0.419,
+   "reason": "Tottenham's attack ranks 11 of 20 and defense 14. Brighton's attack ranks 8 and defense 3. With home advantage, that points to a close match."
+  },
+  {
+   "home": "Everton",
+   "away": "Man City",
+   "kickoff": "2026-12-29T20:15:00+00:00",
+   "p_home": 0.2093,
+   "p_draw": 0.253,
+   "p_away": 0.5377,
+   "reason": "Everton's attack ranks 18 of 20 and defense 7. Man City's attack ranks 1 and defense 2. With home advantage, that favors Man City by 0.7 goals on average."
+  },
+  {
+   "home": "Coventry",
+   "away": "Brentford",
+   "kickoff": "2026-12-30T19:30:00+00:00",
+   "p_home": 0.2423,
+   "p_draw": 0.2355,
+   "p_away": 0.5222,
+   "reason": "Coventry's attack ranks 16 of 20 and defense 19. Brentford's attack ranks 7 and defense 6. With home advantage, that favors Brentford by 0.7 goals on average."
+  },
+  {
+   "home": "Crystal Palace",
+   "away": "Bournemouth",
+   "kickoff": "2026-12-30T19:30:00+00:00",
+   "p_home": 0.3464,
+   "p_draw": 0.2612,
+   "p_away": 0.3924,
+   "reason": "Crystal Palace's attack ranks 14 of 20 and defense 17. Bournemouth's attack ranks 10 and defense 11. With home advantage, that points to a close match."
+  },
+  {
+   "home": "Fulham",
+   "away": "Arsenal",
+   "kickoff": "2026-12-30T19:30:00+00:00",
+   "p_home": 0.1747,
+   "p_draw": 0.2575,
+   "p_away": 0.5678,
+   "reason": "Fulham's attack ranks 15 of 20 and defense 12. Arsenal's attack ranks 2 and defense 1. With home advantage, that favors Arsenal by 0.8 goals on average."
+  },
+  {
+   "home": "Man United",
+   "away": "Sunderland",
+   "kickoff": "2026-12-30T19:30:00+00:00",
+   "p_home": 0.5475,
+   "p_draw": 0.2527,
+   "p_away": 0.1998,
+   "reason": "Man United's attack ranks 9 of 20 and defense 16. Sunderland's attack ranks 20 and defense 13. With home advantage, that favors Man United by 0.8 goals on average."
+  },
+  {
+   "home": "Newcastle",
+   "away": "Nott'm Forest",
+   "kickoff": "2026-12-30T19:30:00+00:00",
+   "p_home": 0.5044,
+   "p_draw": 0.2519,
+   "p_away": 0.2437,
+   "reason": "Newcastle's attack ranks 6 of 20 and defense 9. Nott'm Forest's attack ranks 13 and defense 8. With home advantage, that favors Newcastle by 0.6 goals on average."
+  },
+  {
+   "home": "Aston Villa",
+   "away": "Liverpool",
+   "kickoff": "2026-12-30T20:15:00+00:00",
+   "p_home": 0.3711,
+   "p_draw": 0.2504,
+   "p_away": 0.3785,
+   "reason": "Aston Villa's attack ranks 5 of 20 and defense 10. Liverpool's attack ranks 3 and defense 5. With home advantage, that points to a close match."
+  },
+  {
+   "home": "Ipswich",
+   "away": "Chelsea",
+   "kickoff": "2026-12-30T20:15:00+00:00",
+   "p_home": 0.2461,
+   "p_draw": 0.2232,
+   "p_away": 0.5307,
+   "reason": "Ipswich's attack ranks 17 of 20 and defense 20. Chelsea's attack ranks 4 and defense 15. With home advantage, that favors Chelsea by 0.7 goals on average."
+  },
+  {
+   "home": "Leeds",
+   "away": "Everton",
+   "kickoff": "2027-01-01T20:00:00+00:00",
+   "p_home": 0.4805,
+   "p_draw": 0.2893,
+   "p_away": 0.2302,
+   "reason": "Leeds's attack ranks 12 of 20 and defense 4. Everton's attack ranks 18 and defense 7. With home advantage, that favors Leeds by 0.5 goals on average."
+  },
+  {
+   "home": "Brighton",
+   "away": "Man United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "p_home": 0.5607,
+   "p_draw": 0.2284,
+   "p_away": 0.2109,
+   "reason": "Brighton's attack ranks 8 of 20 and defense 3. Man United's attack ranks 9 and defense 16. With home advantage, that favors Brighton by 0.8 goals on average."
+  },
+  {
+   "home": "Arsenal",
+   "away": "Ipswich",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "p_home": 0.8218,
+   "p_draw": 0.1245,
+   "p_away": 0.0537,
+   "reason": "Arsenal's attack ranks 2 of 20 and defense 1. Ipswich's attack ranks 17 and defense 20. With home advantage, that favors Arsenal by 2.2 goals on average."
+  },
+  {
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "p_home": 0.5977,
+   "p_draw": 0.2179,
+   "p_away": 0.1844,
+   "reason": "Brentford's attack ranks 7 of 20 and defense 6. Crystal Palace's attack ranks 14 and defense 17. With home advantage, that favors Brentford by 1.0 goals on average."
+  },
+  {
+   "home": "Liverpool",
+   "away": "Coventry",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "p_home": 0.7274,
+   "p_draw": 0.1655,
+   "p_away": 0.1071,
+   "reason": "Liverpool's attack ranks 3 of 20 and defense 5. Coventry's attack ranks 16 and defense 19. With home advantage, that favors Liverpool by 1.7 goals on average."
+  },
+  {
+   "home": "Nott'm Forest",
+   "away": "Fulham",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "p_home": 0.4448,
+   "p_draw": 0.283,
+   "p_away": 0.2722,
+   "reason": "Nott'm Forest's attack ranks 13 of 20 and defense 8. Fulham's attack ranks 15 and defense 12. With home advantage, that favors Nott'm Forest by 0.4 goals on average."
+  },
+  {
+   "home": "Sunderland",
+   "away": "Hull",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "p_home": 0.4264,
+   "p_draw": 0.3077,
+   "p_away": 0.2659,
+   "reason": "Sunderland's attack ranks 20 of 20 and defense 13. Hull's attack ranks 19 and defense 18. With home advantage, that favors Sunderland by 0.3 goals on average."
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Aston Villa",
+   "kickoff": "2027-01-02T17:30:00+00:00",
+   "p_home": 0.393,
+   "p_draw": 0.2559,
+   "p_away": 0.3511,
+   "reason": "Bournemouth's attack ranks 10 of 20 and defense 11. Aston Villa's attack ranks 5 and defense 10. With home advantage, that points to a close match."
+  },
+  {
+   "home": "Chelsea",
+   "away": "Newcastle",
+   "kickoff": "2027-01-03T14:00:00+00:00",
+   "p_home": 0.4354,
+   "p_draw": 0.239,
+   "p_away": 0.3256,
+   "reason": "Chelsea's attack ranks 4 of 20 and defense 15. Newcastle's attack ranks 6 and defense 9. With home advantage, that favors Chelsea by 0.3 goals on average."
+  },
+  {
+   "home": "Man City",
+   "away": "Tottenham",
+   "kickoff": "2027-01-03T16:30:00+00:00",
+   "p_home": 0.6748,
+   "p_draw": 0.1916,
+   "p_away": 0.1336,
+   "reason": "Man City's attack ranks 1 of 20 and defense 2. Tottenham's attack ranks 11 and defense 14. With home advantage, that favors Man City by 1.4 goals on average."
+  }
+ ]
+}

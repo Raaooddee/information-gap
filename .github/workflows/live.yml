@@ -22,8 +22,14 @@ jobs:
           key: raw-${{ github.run_id }}
           restore-keys: raw-
       - run: uv sync --locked
-      - run: uv run python -m gap.download --live
+      - name: Download results, or skip if this week's two sessions are used
+        id: data
+        run: |
+          uv run python -m gap.download --live || {
+            [ $? -eq 75 ] && echo "skip=true" >> "$GITHUB_OUTPUT"
+          }
       - run: uv run python -m gap.live
+        if: steps.data.outputs.skip != 'true'
       - name: Timestamp new forecasts independently
         run: |
           for f in forecasts/*.json; do
@@ -33,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add forecasts results/live.json
+          git add forecasts results/live.json data/sessions.log data/manifest.json
           git diff --cached --quiet || git commit -m "Forecasts and scores, $(date -u +%F)"
           git push
   publish:

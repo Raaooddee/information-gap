@@ -228,7 +228,7 @@ def upcoming(live):
     return sorted((f for k, f in first.items() if k not in closed), key=lambda f: f["kickoff"])
 
 
-def index(dev, live):
+def index(dev, final, live):
     share = dev["share_recovered"]
     model = share["model"]
     cards = "".join(match_card(f) for f in upcoming(live))
@@ -246,6 +246,11 @@ def index(dev, live):
         0.5, 1.0, 1.0, pct, ["50%", "75%", "100%"],
     )  # fmt: skip
     early = dev["gap_already_there_early"]
+    tested = ""
+    if final:
+        s = final["share_recovered"]["model"]
+        tested = (f'<p><b>Then we tested it on a hidden season.</b> In 2025/26 it got {pct(s[0])} of the way. '
+                  f'One season is short, so the range is wide: {between(s)}. <a href="record.html">See the full test</a>.</p>')  # fmt: skip
     return f"""<h1>Free data gets you {pct(model[0])} of the way to the betting market.</h1>
 <p class="lead">Bookmakers are the best public forecasters in football. This project builds a Premier League forecast from free data alone, then measures what it is still missing.</p>
 <div class="pitch" role="img" aria-label="The model gets {pct(model[0])} of the way from average rates to the betting market, 95% interval {between(model)}">
@@ -255,6 +260,7 @@ def index(dev, live):
 <span class="tag" style="left:{100 * model[0]:.1f}%">{pct(model[0])}</span><span class="goal"></span></div>
 <div class="ends"><span><b>Own goal line</b><br>Give every match the same average chances</span><span><b>The far goal line</b><br>The market at kickoff</span></div>
 <p class="small soft" style="margin-top:14px">Shaded band: the 95% interval, {between(model)}. Based on {dev["matches"]:,} matches, 2019/20 to 2024/25.</p>
+{tested}
 
 <h2>Upcoming matches</h2>
 <p>Each forecast is saved before kickoff and never changed.</p>
@@ -327,7 +333,7 @@ def score_table(result):
     return f'<div class="scroll"><table><tr><th>Forecast</th><th>Log loss</th><th>Brier</th><th>RPS</th><th>Most likely result was right</th></tr>{rows}</table></div><p class="small soft">Lower is better for the first three.</p>'
 
 
-def misses(dev, chapters):
+def misses(dev, chapters, final):
     groups = dev["groups"]
     sections = []
     for title, options in groups.items():
@@ -338,6 +344,12 @@ def misses(dev, chapters):
     promoted = chapters["promoted"]
     rows = [(s["stage"], f"{s['n']} matches", s["model_minus_actual"], "model") for s in promoted["stages"]]
     home = chapters["home_advantage"]
+    latest = ""
+    if final:
+        new = final["groups"]["Promoted clubs"]["Promoted club involved"]
+        old = final["groups"]["Promoted clubs"]["No promoted club"]
+        latest = (f"<p>The hidden 2025/26 test looked different: the gap was {pts(new['gap'][0])} in the {new['n']} matches with a promoted club, "
+                  f"and {pts(old['gap'][0])} in the rest. That is one season and one of many comparisons, so it is a lead to follow, not a finding.</p>")  # fmt: skip
     first, last = home["periods"]["2000/01 to 2009/10"], home["periods"]["2021/22 to 2024/25"]
     draws = dev["draws"]
     return f"""<h1 class="plain">Where it gets it wrong</h1>
@@ -352,6 +364,7 @@ def misses(dev, chapters):
 <p>We expected the model to need months to judge newly promoted clubs. The evidence doesn't settle it. Across {promoted["clubs"]} promoted clubs since {promoted["seasons"][0]}/{promoted["seasons"][0] % 100 + 1:02d}, the model was slightly too generous at every stage, but every interval includes zero.</p>
 {dot_rows(rows, -0.3, 0.3, 0, pts2, ["Too harsh", "", "Too generous"])}
 <p class="small soft">Points per match the model expected, minus points actually won. Matches against another promoted club are left out.</p>
+{latest}
 <h2>Home advantage is shrinking</h2>
 <p>Home teams used to earn {first["edge"][0]:.2f} more points per match than visitors (2000/01 to 2009/10). Since 2021/22 it is {last["edge"][0]:.2f}. The drop's 95% interval is {between([0, *home["change_first_to_last_period"][1:]], pts2)}, so it is unlikely to be luck.</p>
 {home_chart(home["by_season"])}"""
@@ -362,7 +375,7 @@ def story(dev, chapters, final):
     delay = chapters["delay_test_all"]
     everything = dev["everything_vs_model"]
     ending = (
-        f"<p>The model ran once on that hidden season. It recovered {pct(final['share_recovered']['model'][0])} of the market's edge, with a 95% interval of {between(final['share_recovered']['model'])}. The <a href=\"record.html\">full result is here</a>.</p>"
+        f"<p>The model ran once on that hidden season. It recovered {pct(final['share_recovered']['model'][0])} of the market's edge, with a 95% interval of {between(final['share_recovered']['model'])}. The <a href=\"record.html\">full result is here</a>.</p><p>That is lower than the {pct(share['model'][0])} from earlier seasons. One season is noisy, so the two ranges overlap, but I report the lower number because that is what the sealed test was for. A simpler version that only uses wins, draws and losses did about as well that year.</p>"
         if final else "<p>That season is still sealed. The result will be published here whatever it is.</p>"
     )  # fmt: skip
     return f"""<h1 class="plain">How close can free data get to the bookmakers?</h1>
@@ -400,9 +413,9 @@ def main():
         datetime.fromisoformat(live["updated"])  # stop here rather than publish a broken date
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "web", OUT)
-    page("index.html", "The Information Gap: free data against the betting market", index(dev, live), live)
+    page("index.html", "The Information Gap: free data against the betting market", index(dev, final, live), live)
     page("record.html", "Track record | The Information Gap", record(dev, final, live), live)
-    page("misses.html", "Where it gets it wrong | The Information Gap", misses(dev, chapters), live)
+    page("misses.html", "Where it gets it wrong | The Information Gap", misses(dev, chapters, final), live)
     page("story.html", "How it works | The Information Gap", story(dev, chapters, final), live)
     if OUT == ROOT / "site":
         (ROOT / "docs").mkdir(exist_ok=True)

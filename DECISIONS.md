@@ -54,3 +54,11 @@ Newest last. Entries are added, not rewritten.
 - The first attempt stopped before scoring because one 2025/26 Championship match had an impossible
   Pinnacle price. It was blanked. The test uses neither Pinnacle odds nor Championship odds, and no
   2025/26 score had been computed at that point.
+
+## 2026-12-26: Final test result and launch
+- Run once: 62% of the market's edge recovered [17%, 83%], gap 0.028 [0.012, 0.044]. Expectations 1 to 3
+  held. The interval on the gap did not include zero, so the market was clearly better. The model is not
+  being changed in response.
+- Both download sessions for this week were used on 26 December, so the first batch of live forecasts
+  looks ten days ahead instead of five. Automatic updates start on 5 January 2027. Hiding even 28 days of
+  results cost little on past seasons.
