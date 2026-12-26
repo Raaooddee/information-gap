@@ -10,7 +10,9 @@
 
 This is a forecasting and statistics project, not a betting tool.
 
-![The site](docs/site.png)
+**[See the live site](https://raaooddee.github.io/information-gap/)**
+
+![The site, with kickoff times in UTC](docs/site.png)
 
 ## How it works
 
