@@ -1,0 +1,10 @@
+# Raw and derived match data is never committed: the source does not grant republication.
+data/raw/
+data/*.duckdb*
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.claude/settings.local.json

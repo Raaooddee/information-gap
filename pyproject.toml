@@ -1,0 +1,22 @@
+[project]
+name = "information-gap"
+version = "0.1.0"
+description = "How much of the betting market's edge can free public football data recover?"
+requires-python = ">=3.12"
+dependencies = ["duckdb>=1.1", "pandas>=2.2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["SIM905"] # a split string reads better than 34 quoted column names
