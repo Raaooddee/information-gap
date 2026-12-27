@@ -33,8 +33,18 @@ def season_code(start_year):
 def recent_sessions(log, now):
     if not log.exists():
         return 0
-    times = [datetime.fromisoformat(line) for line in log.read_text().split()]
-    return sum(now - t < timedelta(days=7) for t in times)
+    # Whole days, so a run starting minutes earlier than last week's is not blocked by it.
+    days = [datetime.fromisoformat(line).date() for line in log.read_text().split()]
+    return sum(now.date() - d < timedelta(days=7) for d in days)
+
+
+def next_download(log, now):
+    """When the Tuesday and Friday job in live.yml can next fetch results."""
+    run = now.replace(hour=7, minute=17, second=0, microsecond=0)
+    while (run <= now or run.weekday() not in (1, 4)
+           or recent_sessions(log, run) >= MAX_SESSIONS_PER_WEEK):  # fmt: skip
+        run += timedelta(days=1)
+    return run
 
 
 def wanted_seasons(mode):

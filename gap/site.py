@@ -5,10 +5,11 @@ Usage: uv run python -m gap.site   (writes site/)
 
 import json
 import shutil
-from datetime import datetime
+from datetime import UTC, datetime
 from html import escape
 
 from gap import ROOT
+from gap.download import SESSIONS, next_download
 from gap.evaluate import RESULTS
 from gap.live import FORECASTS
 
@@ -60,7 +61,7 @@ def page(file, title, body, live):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%231f5fd0'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-updated="{updated}">
+<body data-updated="{updated}" data-next="{next_download(SESSIONS, datetime.now(UTC)).isoformat()}">
 <header><div class="wrap"><strong><a href="index.html">The Information Gap</a></strong><nav aria-label="Main">{nav}</nav></div></header>
 <main class="wrap">
 <div class="notice" id="stale" hidden><p>This page has not updated in over five days. Treat any forecast below as out of date.</p></div>
@@ -263,7 +264,7 @@ def index(dev, final, live):
 {tested}
 
 <h2>Upcoming matches</h2>
-<p>Each forecast is saved before kickoff and never changed.</p>
+<p>Each forecast is saved before kickoff and never changed. Results are added on Tuesdays and Fridays, not live.</p>
 {cards}
 
 <h2>What each kind of information is worth</h2>

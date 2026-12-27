@@ -62,3 +62,8 @@ Newest last. Entries are added, not rewritten.
 - Both download sessions for this week were used on 26 December, so the first batch of live forecasts
   looks ten days ahead instead of five. Automatic updates start on 5 January 2027. Hiding even 28 days of
   results cost little on past seasons.
+
+## 2026-12-27: Clearer result dates, and a fix to the download limit
+- Played matches now show the date their result is due, instead of only "result pending".
+- The limit of two downloads a week counted to the second, so a run starting minutes earlier than the one
+  a week before would have been skipped. It now counts calendar days: still at most two in any seven.

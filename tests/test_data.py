@@ -1,11 +1,11 @@
 """The clean build, and proof that each check catches the damage it is meant to catch."""
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
 from gap.build import build, run_checks
-from gap.download import recent_sessions, season_code
+from gap.download import next_download, recent_sessions, season_code
 
 
 def failing(con):
@@ -90,3 +90,13 @@ def test_download_limit_and_season_names(tmp_path):
     assert recent_sessions(log, now) == 0
     log.write_text("".join(f"{(now - timedelta(days=d)).isoformat()}\n" for d in (1, 6, 8)))
     assert recent_sessions(log, now) == 2
+
+
+def test_twice_weekly_schedule_is_never_blocked_by_start_times(tmp_path):
+    log = tmp_path / "sessions.log"
+    log.write_text("2026-12-26T16:04:00+00:00\n2026-12-26T16:34:00+00:00\n")
+    assert next_download(log, datetime(2026, 12, 27, tzinfo=UTC)).date() == date(2027, 1, 5)
+    # Last Friday's run started late. This Friday's is on time and must still be allowed.
+    log.write_text("2027-01-08T07:40:00+00:00\n2027-01-12T07:30:00+00:00\n")
+    assert recent_sessions(log, datetime(2027, 1, 14, 23, tzinfo=UTC)) == 2
+    assert next_download(log, datetime(2027, 1, 12, 8, tzinfo=UTC)).date() == date(2027, 1, 15)
